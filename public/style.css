@@ -1,0 +1,311 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f6fb;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #243b67;
+    color: white;
+    padding: 30px 20px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    margin-bottom: 35px;
+    font-size: 26px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 12px;
+    margin-bottom: 10px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #405b91;
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #243b67;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #777;
+}
+
+/* Dashboard Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+    color: #777;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.card h2 {
+    color: #243b67;
+    font-size: 32px;
+}
+
+/* Sections */
+.section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.section h2 {
+    color: #243b67;
+    margin-bottom: 22px;
+}
+
+.section h3 {
+    margin: 20px 0;
+}
+
+/* Forms */
+#assignmentForm,
+#eventForm,
+#resourceForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#assignmentForm input,
+#eventForm input,
+#resourceForm input,
+#resourceForm select {
+    flex: 1;
+    min-width: 150px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+#assignmentForm input:focus,
+#eventForm input:focus,
+#resourceForm input:focus,
+#resourceForm select:focus {
+    border-color: #405b91;
+}
+
+#assignmentForm button,
+#eventForm button,
+#resourceForm button {
+    background: #243b67;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#assignmentForm button:hover,
+#eventForm button:hover,
+#resourceForm button:hover {
+    background: #405b91;
+}
+
+/* Lists */
+#assignmentList,
+#eventList,
+#resourceList {
+    margin-top: 20px;
+}
+
+.assignment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #e2e2e2;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.assignment-item h4 {
+    color: #243b67;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.assignment-item p {
+    color: #666;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.assignment-item.completed h4 {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* Action Buttons */
+.assignment-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.assignment-actions button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.complete-btn {
+    background: #198754;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.complete-btn:hover {
+    background: #146c43;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+/* Events */
+.event-item {
+    border-left: 4px solid #405b91;
+}
+
+/* Study Resources */
+.resource-item {
+    border-left: 4px solid #198754;
+}
+
+.resource-item a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #243b67;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resource-item a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        margin-bottom: 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .main {
+        padding: 18px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    #assignmentForm,
+    #eventForm,
+    #resourceForm {
+        flex-direction: column;
+    }
+
+    #assignmentForm input,
+    #assignmentForm button,
+    #eventForm input,
+    #eventForm button,
+    #resourceForm input,
+    #resourceForm select,
+    #resourceForm button {
+        width: 100%;
+    }
+}

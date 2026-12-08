@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Helper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Campus Helper</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#events">College Events</a>
+            <a href="#resources">Study Resources</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="dashboard">
+
+        <header class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your college activities in one place.</p>
+            </div>
+
+            <h3>Welcome, Student!</h3>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Assignments</h3>
+                <h2 id="totalAssignments">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <h2 id="completedAssignments">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <h2 id="pendingAssignments">0</h2>
+            </div>
+
+        </div>
+
+        <!-- Assignment Manager -->
+        <section class="section" id="assignments">
+
+            <h2>Assignment Manager</h2>
+
+            <form id="assignmentForm">
+
+                <input type="text" id="title"
+                    placeholder="Assignment Title"
+                    required maxlength="100">
+
+                <input type="text" id="subject"
+                    placeholder="Subject"
+                    required maxlength="60">
+
+                <input type="date" id="dueDate" required>
+
+                <button type="submit">Add Assignment</button>
+
+            </form>
+
+            <h3>My Assignments</h3>
+
+            <div id="assignmentList">
+                <p>Loading assignments...</p>
+            </div>
+
+        </section>
+
+        <!-- College Events -->
+        <section class="section" id="events">
+
+            <h2>College Events Management</h2>
+
+            <form id="eventForm">
+
+                <input type="text" id="eventTitle"
+                    placeholder="Event Name"
+                    required maxlength="100">
+
+                <input type="date" id="eventDate" required>
+
+                <input type="time" id="eventTime" required>
+
+                <input type="text" id="eventVenue"
+                    placeholder="Event Venue"
+                    required maxlength="100">
+
+                <button type="submit">Add Event</button>
+
+            </form>
+
+            <h3>Upcoming College Events</h3>
+
+            <div id="eventList">
+                <p>Loading events...</p>
+            </div>
+
+        </section>
+
+        <!-- Study Resources -->
+        <section class="section" id="resources">
+
+            <h2>Study Resources Management</h2>
+
+            <form id="resourceForm">
+
+                <input type="text" id="resourceTitle"
+                    placeholder="Resource Title"
+                    required maxlength="100">
+
+                <input type="text" id="resourceSubject"
+                    placeholder="Subject"
+                    required maxlength="60">
+
+                <select id="resourceType" required>
+                    <option value="">Select Resource Type</option>
+                    <option value="PDF">PDF</option>
+                    <option value="Notes">Notes</option>
+                    <option value="Video">Video</option>
+                    <option value="Website">Website</option>
+                </select>
+
+                <input type="url" id="resourceLink"
+                    placeholder="Resource URL (https://...)"
+                    required maxlength="500">
+
+                <button type="submit">Add Resource</button>
+
+            </form>
+
+            <h3>Available Study Resources</h3>
+
+            <div id="resourceList">
+                <p>Loading resources...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
